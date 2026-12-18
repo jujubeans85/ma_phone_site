@@ -1,0 +1,47 @@
+<!doctype html><html lang=en-AU><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"><title>Easy Phone • Setup</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 50px;max-width:830px;background:#0b1426;color:#f5f9ff;font:18px/1.45 system-ui}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(34px,7vw,50px);letter-spacing:-1px}small{color:#74e6c9;font-weight:800;letter-spacing:2px}section{padding:18px;background:#192840;border-radius:24px;margin:18px 0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}aside{background:#101d34;padding:18px 10px;border-radius:26px;text-align:center}div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;min-height:183px;align-content:start}img{display:block;width:100%;max-width:76px;border-radius:23%;margin:auto}footer{background:#ffffff18;padding:10px;display:flex;justify-content:space-evenly;border-radius:24px;margin-top:16px}footer img{width:26%}input,button{display:block;width:100%;font:inherit;padding:14px;border-radius:14px;border:0;margin:4px 0 16px}button{background:#71efd1;color:#082638;font-weight:800;cursor:pointer}output{color:#ffdc84}li{margin-bottom:14px}ol{padding-left:24px}a{color:#84ddff}b{color:#8af3da}
+</style>
+<small>JUICE &nbsp; / &nbsp; IPHONE SETUP</small><h1>Easy Phone</h1>
+<p>Arrange the icons like this after installation. These pictures are a guide. The bottom row stays on both pages.</p>
+<article><aside><h2>Home</h2><div></div><footer></footer></aside><aside><h2>Page 2</h2><div></div><footer></footer></aside></article>
+<section><h2>1 &nbsp; Family calls</h2><p>Already have EasyPhone.mobileconfig? Skip to step 2. Otherwise enter three Australian mobiles. This page generates the file on this device. The file contains the numbers in plain text. Keep it private.</p>
+<label>Adam<input type=tel autocomplete=off></label><label>Chlobo<input type=tel autocomplete=off></label><label>Mimi<input type=tel autocomplete=off></label>
+<button id=make>Save iPhone profile ↓</button><output role=status></output></section>
+<section><h2>2 &nbsp; Install together</h2><ol>
+<li>Check the numbers with the family. In Apple Shortcuts create <b>Ma Torch</b> with the Set Torch action changed to <b>Toggle</b>. Run twice to check on and off. Keep that shortcut.</li>
+<li>On the iPhone, open <b>EasyPhone.mobileconfig</b> in Files. Allow the download if asked. Within 8 minutes open <b>Settings → Profile Downloaded</b>. If missing, check General → VPN &amp; Device Management.</li>
+<li>Review the unsigned Easy Phone profile. Expect <b>nine Web Clips only</b>, including two each for Adam and Emergency. Check the numbers. Stop if you see certificates, management enrolment or anything unexpected. Tap Install and follow the prompts.</li>
+<li>Drag the icons into the two groups shown. Add Apple's Photos and Contacts yourself. Keep only Phone and Messages in the Dock. Hide spare pages. Use a plain dark wallpaper and large icons.</li>
+<li>Try all three family calls, Torch twice, <a href="https://www.2gb.com/listen-live/">2GB</a> then Play, and ChatGPT in Ma’s own account. Radio and chat require internet. Check after restarting. Never test-call 000. For an emergency in Australia use Phone → Keypad → 000 → Call. The red icons request 000 through iOS and may not work on every device.</li>
+</ol></section>
+<section><h2>3 &nbsp; Check the lock</h2><p>Hold Adam and check that deletion is unavailable. The profile protects its icons while installed. Icons can move and whole pages can be hidden. Native apps and the underlying torch automation are separate.</p>
+<p>Under Settings → Screen Time → Content &amp; Privacy Restrictions, turn restrictions on. In iTunes &amp; App Store Purchases set Deleting Apps to Don’t Allow. Lock Screen Time settings with a separate code. This still allows hiding icons.</p>
+<p>If moving buttons is a problem, use Settings → Accessibility → Assistive Access instead. Choose Grid, Calls with family favourites, Messages, Photos and the apps she needs. Allow incoming calls from anyone so care providers can reach her. Set a recovery account and exit code. This uses Apple's own layout. Triple-click Side or Home → Emergency for the emergency dialler in this mode.</p>
+<p>To remove the nine icons together, use Settings → General → VPN &amp; Device Management → Easy Phone → Remove Profile.</p></section>
+<script>
+const names=['Emergency','Adam','Chlobo','Mimi','Torch','2GB','ChatGPT','Photos','Contacts','Phone','Messages'];
+const colors=['#c4122d','#79f1bf','#ffadd5','#cfb2ff','#ffdc65','#8bdfff','#fafaff','#fff','#ddd','#26ba54','#26ba54'];
+function icon(i){
+let c=document.createElement('canvas');c.width=c.height=192;let g=c.getContext('2d');g.fillStyle=colors[i];g.fillRect(0,0,192,192);g.fillStyle=i===0?'white':'#08172c';g.textAlign='center';
+function word(t,y,s){g.font='bold '+s+'px Arial,sans-serif';g.fillText(t,96,y,158)}
+if(i===0){word('000',106,88);word('Emergency',158,32)}
+else if(i<4){word('☎',106,103);word(names[i],164,49)}
+else if(i===5){word('2GB',103,76);word('RADIO',156,38)}
+else if(i===6){word('Chat',90,62);word('GPT',153,62)}
+else if(i===4){g.fillRect(80,66,32,54);g.beginPath();g.moveTo(63,39);g.lineTo(129,39);g.lineTo(111,75);g.lineTo(81,75);g.fill();word('Torch',170,44)}
+else {word(['✿','●','☎','✉'][i-7],105,92);word(names[i],157,32)}
+return c.toDataURL()}
+const icons=names.map((n,i)=>icon(i));
+document.querySelectorAll('aside').forEach((a,j)=>{for(let i of [...(j?[0,1,7,8]:[0,1,2,3,4,5,6]),9,10]){let m=new Image;m.src=icons[i];m.alt=names[i];a.querySelector(i>=9?'footer':'div').append(m)}});
+const out=document.querySelector('output');
+function build(nums){
+const urls=['tel:000',...nums.map(n=>'tel:'+n),'shortcuts://run-shortcut?name=Ma%20Torch','https://www.2gb.com/listen-live/','https://chatgpt.com/'];
+const id='io.juice.easyphone';
+function fields(t,s,n){return '<key>PayloadType</key><string>'+t+'</string><key>PayloadIdentifier</key><string>'+id+s+'</string><key>PayloadUUID</key><string>'+crypto.randomUUID()+'</string><key>PayloadVersion</key><integer>1</integer><key>PayloadDisplayName</key><string>'+n+'</string>'}
+return '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>'+fields('Configuration','','Easy Phone')+'<key>PayloadContent</key><array>'+[0,1,2,3,4,5,6,0,1].map((i,k)=>'<dict>'+fields('com.apple.webClip.managed','.button'+k,names[i])+'<key>Label</key><string>'+names[i]+'</string><key>URL</key><string>'+urls[i]+'</string><key>IsRemovable</key><false/><key>Precomposed</key><true/><key>Icon</key><data>'+icons[i].split(',')[1]+'</data></dict>').join('')+'</array></dict></plist>'}
+document.querySelector('button').onclick=()=>{
+let nums=Array.from(document.querySelectorAll('input'),e=>e.value.replace(/[ ()-]/g,'').replace(/^04/,'+614'));
+if(nums.some(n=>!/^\+614\d{8}$/.test(n))||new Set(nums).size!==3){out.textContent='Check all three different mobile numbers. Use 04 or +614.';return}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build(nums)],{type:'application/x-apple-aspen-config'}));a.download='EasyPhone.mobileconfig';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);out.textContent='Look in Files → Downloads, then follow step 2.'}
+</script></html>
